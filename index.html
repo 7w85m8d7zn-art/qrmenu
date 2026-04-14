@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Köz Cafe</title>
+<style>
+  :root {
+    --brown: #1e0f08;
+    --brown-mid: #3d1f0d;
+    --caramel: #c8763a;
+    --caramel-light: #e8924a;
+    --cream: #f5efe6;
+    --cream-dark: #ede3d5;
+    --text: #2c1810;
+    --text-light: #8b6348;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--brown);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===================== WELCOME PAGE ===================== */
+  #welcome-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background texture */
+  .bg-texture {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,118,58,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(200,118,58,0.1) 0%, transparent 50%),
+      linear-gradient(180deg, #1e0f08 0%, #2c1810 50%, #1a0d07 100%);
+  }
+
+  /* Decorative circles */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(200,118,58,0.15);
+  }
+  .deco-c1 { width: 500px; height: 500px; top: -200px; right: -150px; }
+  .deco-c2 { width: 300px; height: 300px; top: -80px; right: -50px; border-color: rgba(200,118,58,0.08); }
+  .deco-c3 { width: 400px; height: 400px; bottom: -150px; left: -150px; }
+
+  /* Welcome content */
+  .welcome-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 32px;
+    text-align: center;
+  }
+
+  /* Logo */
+  .logo-wrap {
+    margin-bottom: 32px;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .logo-ring {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,118,58,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0;
+    position: relative;
+  }
+
+  .logo-ring::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: rgba(200,118,58,0.15);
+  }
+
+  .logo-emoji {
+    font-size: 40px;
+    position: relative; z-index: 1;
+  }
+
+  /* Cafe name */
+  .cafe-name {
+    font-family: 'Georgia', serif;
+    font-size: 52px; font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    animation: fadeInDown 0.8s ease 0.1s both;
+  }
+
+  .cafe-sub {
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    color: var(--caramel);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s ease 0.2s both;
+  }
+
+  /* Divider */
+  .gold-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 36px;
+    animation: fadeIn 0.8s ease 0.3s both;
+  }
+  .gold-line { flex: 1; max-width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--caramel)); }
+  .gold-line.right { background: linear-gradient(90deg, var(--caramel), transparent); }
+  .gold-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--caramel); }
+
+  /* Info pills */
+  .info-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin-bottom: 48px;
+    animation: fadeIn 0.8s ease 0.4s both;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    font-family: 'Georgia', serif;
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* CTA Button */
+  .cta-wrap {
+    animation: fadeInUp 0.8s ease 0.5s both;
+  }
+
+  .cta-btn {
+    background: var(--caramel);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 18px 48px;
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(200,118,58,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,118,58,0.5);
+  }
+
+  .cta-btn:active { transform: translateY(0); }
+
+  .cta-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+
+  .cta-btn:hover .cta-arrow { transform: translateX(4px); }
+
+  /* Bottom address */
+  .welcome-footer {
+    position: relative; z-index: 10;
+    padding: 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    animation: fadeIn 0.8s ease 0.6s both;
+  }
+
+  .welcome-footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  .welcome-footer a {
+    color: rgba(200,118,58,0.6);
+    text-decoration: none;
+    font-size: 11px;
+  }
+
+  /* ===================== MENU PAGE ===================== */
+  #menu-page {
+    display: none;
+    height: 100vh;
+    background: var(--cream);
+    animation: fadeIn 0.5s ease;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .menu-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Menu Header */
+  .menu-header {
+    background: var(--brown);
+    padding: 28px 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(200,118,58,0.2) 0%, transparent 60%);
+  }
+
+  .menu-header-inner {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .back-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white; font-size: 16px;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .menu-header-text { flex: 1; }
+  .menu-cafe-name {
+    font-size: 22px; font-weight: 700;
+    color: white; letter-spacing: 2px;
+  }
+  .menu-cafe-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .menu-logo-sm {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(200,118,58,0.2);
+    border: 1px solid rgba(200,118,58,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; scrollbar-width: none;
+    padding-bottom: 0;
+    position: relative; z-index: 1;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 16px;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--caramel);
+    border-bottom-color: var(--caramel);
+  }
+
+  /* Menu sections */
+  .menu-section { display: none; padding: 20px 16px 32px; }
+  .menu-section.active { display: block; }
+
+  .sec-title {
+    font-size: 20px; font-weight: 700;
+    color: var(--brown); margin-bottom: 3px;
+  }
+  .sec-sub {
+    font-size: 12px; color: var(--text-light);
+    margin-bottom: 18px; font-weight: 300;
+    font-family: 'Georgia', serif;
+  }
+
+  .items-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .item-card {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 2px 10px rgba(44,24,16,0.07);
+    transition: transform 0.15s;
+  }
+  .item-card:active { transform: scale(0.98); }
+
+  .item-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+
+  .item-body { flex: 1; }
+
+  .item-badge {
+    display: inline-block;
+    background: #fff3e0; color: #c8763a;
+    font-size: 10px; padding: 2px 8px;
+    border-radius: 8px; margin-bottom: 3px;
+    font-family: 'Georgia', serif;
+  }
+
+  .item-name {
+    font-size: 15px; font-weight: 700;
+    color: var(--brown); margin-bottom: 3px;
+  }
+
+  .item-desc {
+    font-size: 11px; color: var(--text-light);
+    line-height: 1.5; font-family: 'Georgia', serif;
+  }
+
+  .item-price {
+    font-size: 16px; font-weight: 700;
+    color: var(--caramel); flex-shrink: 0;
+  }
+
+  .sec-divider {
+    text-align: center; margin: 16px 0 14px;
+    position: relative;
+  }
+  .sec-divider::before {
+    content: ''; position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px; background: var(--cream-dark);
+  }
+  .sec-divider span {
+    position: relative; background: var(--cream);
+    padding: 0 12px; font-size: 11px;
+    color: var(--text-light); letter-spacing: 0.15em;
+    text-transform: uppercase; font-family: 'Georgia', serif;
+  }
+
+  /* Menu footer */
+  .menu-footer {
+    background: var(--brown);
+    padding: 12px 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .mf-name { font-size: 20px; color: white; letter-spacing: 2px; margin-bottom: 6px; }
+  .mf-info { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 4px; font-family: 'Georgia', serif; }
+  .mf-powered { margin-top: 16px; font-size: 11px; color: rgba(255,255,255,0.2); }
+  .mf-powered a { color: var(--caramel); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== WELCOME PAGE ========== -->
+<div id="welcome-page">
+  <div class="bg-texture"></div>
+  <div class="deco-circle deco-c1"></div>
+  <div class="deco-circle deco-c2"></div>
+  <div class="deco-circle deco-c3"></div>
+
+  <div class="welcome-content">
+    <div class="logo-wrap">
+      <div class="logo-ring">
+        <div class="logo-emoji">☕</div>
+      </div>
+    </div>
+
+    <div class="cafe-name">KÖZ</div>
+    <div style="font-size:24px; color:rgba(255,255,255,0.5); letter-spacing:8px; margin-bottom:6px; animation: fadeInDown 0.8s ease 0.15s both;">CAFE</div>
+    <div class="cafe-sub">Sıcak bir yuva, her yudumda</div>
+
+    <div class="gold-divider">
+      <div class="gold-line"></div>
+      <div class="gold-dot"></div>
+      <div class="gold-line right"></div>
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">🕐 08:00 – 23:00</div>
+      <div class="pill">📍 Sancaktepe, İstanbul</div>
+      <div class="pill">✦ Her gün açık</div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="cta-btn" onclick="openMenu()">
+        Menüyü Görüntüle <span class="cta-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="welcome-footer">
+    <p>Sancaktepe, İstanbul &nbsp;·&nbsp; 0xxx xxx xx xx</p>
+    <br>
+    <a href="#">Tasarım: Magier Designs</a>
+  </div>
+</div>
+
+<!-- ========== MENU PAGE ========== -->
+<div id="menu-page">
+
+  <div class="menu-header">
+    <div class="menu-header-inner">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <div class="menu-header-text">
+        <div class="menu-cafe-name">KÖZ CAFE</div>
+        <div class="menu-cafe-sub">Dijital Menü</div>
+      </div>
+      <div class="menu-logo-sm">☕</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('kahve', this)">☕ Kahveler</button>
+      <button class="tab-btn" onclick="showTab('soguk', this)">🧊 Soğuk</button>
+      <button class="tab-btn" onclick="showTab('atistirma', this)">🥐 Atıştırmalık</button>
+      <button class="tab-btn" onclick="showTab('tatli', this)">🍰 Tatlılar</button>
+    </div>
+  </div>
+
+  <!-- KAHVELER -->
+  <div class="menu-body">
+  <div class="menu-section active" id="kahve">
+    <div class="sec-title">Kahveler</div>
+    <div class="sec-sub">Özenle seçilmiş çekirdeklerden hazırlanır</div>
+    <div class="items-list">
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff3e0;">☕</div>
+        <div class="item-body">
+          <div class="item-badge">⭐ Popüler</div>
+          <div class="item-name">Filtre Kahve</div>
+          <div class="item-desc">Günlük taze çekilmiş, tek köken Etiyopya</div>
+        </div>
+        <div class="item-price">65₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fce8d5;">🫘</div>
+        <div class="item-body">
+          <div class="item-name">Espresso</div>
+          <div class="item-desc">Yoğun, kremsi, klasik İtalyan usulü</div>
+        </div>
+        <div class="item-price">55₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f0e6d3;">🥛</div>
+        <div class="item-body">
+          <div class="item-badge">⭐ Popüler</div>
+          <div class="item-name">Sütlü Köz Latte</div>
+          <div class="item-desc">Özel karışım espresso, buharda ısıtılmış süt</div>
+        </div>
+        <div class="item-price">85₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f5e6d0;">🍵</div>
+        <div class="item-body">
+          <div class="item-name">Cappuccino</div>
+          <div class="item-desc">Espresso, süt köpüğü ve kakao tozu</div>
+        </div>
+        <div class="item-price">80₺</div>
+      </div>
+      <div class="sec-divider"><span>Sıcak Alternatifler</span></div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f0ebe0;">🍃</div>
+        <div class="item-body">
+          <div class="item-name">Türk Çayı</div>
+          <div class="item-desc">Demli, ince belli bardakta servis</div>
+        </div>
+        <div class="item-price">30₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f5e8d5;">🍫</div>
+        <div class="item-body">
+          <div class="item-name">Sıcak Çikolata</div>
+          <div class="item-desc">Belçika çikolatasıyla, krema ile servis</div>
+        </div>
+        <div class="item-price">90₺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOGUK -->
+  <div class="menu-section" id="soguk">
+    <div class="sec-title">Soğuk İçecekler</div>
+    <div class="sec-sub">Serinletici, ferahlatıcı seçenekler</div>
+    <div class="items-list">
+      <div class="item-card">
+        <div class="item-icon" style="background:#e8f4fd;">🧊</div>
+        <div class="item-body">
+          <div class="item-badge">⭐ Popüler</div>
+          <div class="item-name">Cold Brew</div>
+          <div class="item-desc">12 saat soğuk demleme, yumuşak ve yoğun</div>
+        </div>
+        <div class="item-price">95₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff0e0;">🍊</div>
+        <div class="item-body">
+          <div class="item-name">Taze Portakal Suyu</div>
+          <div class="item-desc">Günlük sıkılmış, katkısız, doğal</div>
+        </div>
+        <div class="item-price">75₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#e8fdf0;">🍋</div>
+        <div class="item-body">
+          <div class="item-name">Limonata</div>
+          <div class="item-desc">Taze limon, nane, az şeker</div>
+        </div>
+        <div class="item-price">70₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fce8f5;">🫐</div>
+        <div class="item-body">
+          <div class="item-name">Berry Smoothie</div>
+          <div class="item-desc">Yaban mersini, çilek, yoğurt karışımı</div>
+        </div>
+        <div class="item-price">110₺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATISTIRMALIKLAR -->
+  <div class="menu-section" id="atistirma">
+    <div class="sec-title">Atıştırmalıklar</div>
+    <div class="sec-sub">Kahvenizin yanına en iyi eşlikçiler</div>
+    <div class="items-list">
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff8e1;">🥐</div>
+        <div class="item-body">
+          <div class="item-badge">⭐ Popüler</div>
+          <div class="item-name">Butter Croissant</div>
+          <div class="item-desc">Günlük taze, çıtır, tereyağlı</div>
+        </div>
+        <div class="item-price">65₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fef3e2;">🧆</div>
+        <div class="item-body">
+          <div class="item-name">Tost</div>
+          <div class="item-desc">Kaşar peyniri, domates, özel sos</div>
+        </div>
+        <div class="item-price">85₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f0f8e8;">🥗</div>
+        <div class="item-body">
+          <div class="item-name">Sezar Salata</div>
+          <div class="item-desc">Marul, parmesan, kruton, özel sos</div>
+        </div>
+        <div class="item-price">120₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff3e0;">🥑</div>
+        <div class="item-body">
+          <div class="item-name">Avokadolu Tost</div>
+          <div class="item-desc">Ekşi maya ekmek, avokado, çeri domates</div>
+        </div>
+        <div class="item-price">145₺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TATLILAR -->
+  <div class="menu-section" id="tatli">
+    <div class="sec-title">Tatlılar</div>
+    <div class="sec-sub">Günün en tatlı anı</div>
+    <div class="items-list">
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff0f0;">🍰</div>
+        <div class="item-body">
+          <div class="item-badge">⭐ Popüler</div>
+          <div class="item-name">Cheesecake</div>
+          <div class="item-desc">New York usulü, çilek sosuyla servis</div>
+        </div>
+        <div class="item-price">120₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fce8e8;">🍫</div>
+        <div class="item-body">
+          <div class="item-name">Brownie</div>
+          <div class="item-desc">Bitter çikolata, ceviz, dondurma ile</div>
+        </div>
+        <div class="item-price">105₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#fff8e1;">🧁</div>
+        <div class="item-body">
+          <div class="item-name">Tiramisu</div>
+          <div class="item-desc">Geleneksel İtalyan tarifi, maskarpone</div>
+        </div>
+        <div class="item-price">130₺</div>
+      </div>
+      <div class="item-card">
+        <div class="item-icon" style="background:#f5f0ff;">🍮</div>
+        <div class="item-body">
+          <div class="item-name">Panna Cotta</div>
+          <div class="item-desc">Vanilyalı, ahududu sosu ile</div>
+        </div>
+        <div class="item-price">95₺</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end menu-body -->
+
+  <div class="menu-footer">
+    <div class="mf-name">KÖZ CAFE</div>
+    <div class="mf-info">📍 Sancaktepe, İstanbul &nbsp;·&nbsp; 🕐 08:00 – 23:00</div>
+    <div class="mf-powered">Tasarım: <a href="#">Magier Designs</a></div>
+  </div>
+
+</div>
+
+<script>
+  function openMenu() {
+    document.getElementById('welcome-page').style.display = 'none';
+    document.getElementById('menu-page').style.display = 'flex';
+    window.scrollTo(0, 0);
+  }
+
+  function goBack() {
+    document.getElementById('menu-page').style.display = 'none';
+    document.getElementById('welcome-page').style.display = 'flex';
+    window.scrollTo(0, 0);
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    document.querySelector('.menu-body').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
